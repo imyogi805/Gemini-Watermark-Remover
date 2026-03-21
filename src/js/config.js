@@ -28,10 +28,11 @@ export const CONFIG = {
 
   // Image processing settings
   IMAGE: {
-    MAX_FILE_SIZE: 50 * 1024 * 1024,  // 50 MB
+    MAX_FILE_SIZE: 50 * 1024 * 1024,
     ALLOWED_TYPES: ['image/png', 'image/jpeg', 'image/jpg', 'image/webp'],
-    OUTPUT_FORMAT: 'image/png',
-    OUTPUT_QUALITY: 1.0
+    OUTPUT_FORMAT: 'image/jpeg',
+    OUTPUT_QUALITY: 0.82,
+    EXPORT_BACKGROUND: '#ffffff'  
   },
 
   // UI settings
