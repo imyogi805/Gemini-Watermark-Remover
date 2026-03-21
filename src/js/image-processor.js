@@ -100,46 +100,51 @@ export function postprocessImage(outputTensor, width, height) {
 export function composeFinalImage(originalBitmap, processedImageData) {
   const { width: origWidth, height: origHeight } = originalBitmap;
   const processedSize = CONFIG.MODEL.INPUT_SIZE;
-  
-  // Create final canvas at original resolution
+
   const finalCanvas = document.createElement('canvas');
   finalCanvas.width = origWidth;
   finalCanvas.height = origHeight;
   const finalCtx = finalCanvas.getContext('2d');
-  
-  // Draw original image as base
+
+  // Draw original image
   finalCtx.drawImage(originalBitmap, 0, 0);
-  
-  // Create temporary canvas for processed image
+
+  // If exporting as JPEG, paint a white background behind everything
+  if (CONFIG.IMAGE.OUTPUT_FORMAT === 'image/jpeg') {
+    finalCtx.globalCompositeOperation = 'destination-over';
+    finalCtx.fillStyle = CONFIG.IMAGE.EXPORT_BACKGROUND || '#ffffff';
+    finalCtx.fillRect(0, 0, finalCanvas.width, finalCanvas.height);
+    finalCtx.globalCompositeOperation = 'source-over';
+  }
+
   const tempCanvas = document.createElement('canvas');
   tempCanvas.width = processedSize;
   tempCanvas.height = processedSize;
   const tempCtx = tempCanvas.getContext('2d');
   tempCtx.putImageData(processedImageData, 0, 0);
-  
-  // Calculate watermark regions for both original and processed images
+
   const origRegion = calculateWatermarkRegion(
-    origWidth, 
-    origHeight, 
+    origWidth,
+    origHeight,
     CONFIG.WATERMARK.EXTENDED_RATIO
   );
-  
+
   const processedRegion = calculateWatermarkRegion(
-    processedSize, 
-    processedSize, 
+    processedSize,
+    processedSize,
     CONFIG.WATERMARK.EXTENDED_RATIO
   );
-  
-  // Extract and blend only the watermark region
-  // This preserves the quality of the rest of the image
+
   finalCtx.drawImage(
     tempCanvas,
-    processedRegion.x, processedRegion.y, processedRegion.width, processedRegion.height,  // Source
-    origRegion.x, origRegion.y, origRegion.width, origRegion.height                        // Destination
+    processedRegion.x, processedRegion.y, processedRegion.width, processedRegion.height,
+    origRegion.x, origRegion.y, origRegion.width, origRegion.height
   );
-  
-  // Convert to data URL
-  return finalCanvas.toDataURL(CONFIG.IMAGE.OUTPUT_FORMAT, CONFIG.IMAGE.OUTPUT_QUALITY);
+
+  return finalCanvas.toDataURL(
+    CONFIG.IMAGE.OUTPUT_FORMAT,
+    CONFIG.IMAGE.OUTPUT_QUALITY
+  );
 }
 
 /**
