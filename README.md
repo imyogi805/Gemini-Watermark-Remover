@@ -17,6 +17,7 @@ This tool provides a clean, standalone interface to process your images. No data
 - **Preserves Original Quality**: Only the small watermark area is modified. The rest of your image remains pixel-perfect and untouched.
 - **Modern & Intuitive UI**: A sleek, responsive interface with drag-and-drop support, a real-time progress bar, and detailed logs.
 - **Before & After Comparison**: An interactive slider lets you instantly compare the original and cleaned images to see the results.
+- **Image Size Reduction**: Outputs optimized JPEG images at 82% quality, significantly reducing file size compared to the original PNG without visible quality loss.
 - **Efficient Performance**: The AI model is loaded once and cached for subsequent uses. A modular architecture ensures a smooth user experience.
 - **Open Source**: Fully transparent and open for community contributions.
 
