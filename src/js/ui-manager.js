@@ -75,27 +75,27 @@ export class UIManager {
    */
   showResult(dataUrl, originalDataUrl = null) {
     const { progressContainer, resultArea, previewImg, downloadLink, comparisonContainer } = this.elements;
-    
+  
     setTimeout(() => {
       progressContainer.style.display = 'none';
       resultArea.style.display = 'block';
       previewImg.src = dataUrl;
       downloadLink.href = dataUrl;
-      downloadLink.download = `gemini-clean-${Date.now()}.png`;
-      
-      // Setup comparison slider if original is provided
+  
+      const ext = CONFIG.IMAGE.OUTPUT_FORMAT === 'image/jpeg' ? 'jpg' : 'png';
+      downloadLink.download = `gemini-clean-${Date.now()}.${ext}`;
+  
       if (originalDataUrl && comparisonContainer) {
         this.setupComparisonSlider(originalDataUrl, dataUrl);
       }
-      
+  
       this.currentState = 'result';
-      
+  
       if (this.logger) {
         this.logger.info('Processing complete! Image ready for download.');
       }
     }, CONFIG.UI.ANIMATION_DELAY);
   }
-
   /**
    * Setup before/after comparison slider
    * @param {string} beforeUrl - Original image URL
